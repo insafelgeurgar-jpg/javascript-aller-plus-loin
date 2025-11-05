@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Météo Simple</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #a1c4fd, #c2e9fb);
+      text-align: center;
+      padding: 30px;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    input {
+      padding: 8px;
+      width: 200px;
+      border-radius: 5px;
+      border: 1px solid #888;
+      margin-right: 5px;
+    }
+
+    button {
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: none;
+      background-color: #3498db;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #2980b9;
+    }
+
+    #divk {
+      margin-top: 20px;
+      padding: 20px;
+      background-color: rgba(255,255,255,0.8);
+      border-radius: 10px;
+      display: inline-block;
+      min-width: 250px;
+    }
+
+    p {
+      color: red;
+      font-weight: bold;
+    }
+
+    img {
+      width: 60px;
+      height: 60px;
+    }
+  </style>
+</head>
+<body>
+ll
+<h1>Météo Simple</h1>
+
+<input type="text" id="nom" placeholder="Entrer le nom de la ville">
+<button id="chercher">Chercher</button>
+
+<p></p>
+
+<div id="divk"></div>
+
+<script>
+  const inputVille = document.getElementById("nom");
+  const btnChercher = document.getElementById("chercher");
+  const resultatDiv = document.getElementById("divk");
+  const messageP = document.querySelector("p");
+
+  btnChercher.addEventListener("click", () => {
+    const ville = inputVille.value.trim();
+    if (!ville) {
+      messageP.textContent = "Veuillez entrer une ville !";
+      return;
+    }
+
+    messageP.textContent = "Chargement...";
+    resultatDiv.innerHTML = "";
+    const apiKey = '4eb3703790b356562054106543b748b2'
+    const url = `https://api.openweathermap.org/data/2.5/weather?q=${ville}&units=metric&lang=fr&appid=${apiKey}`;
+
+    fetch(url)
+      .then(res => {
+        if (!res.ok) throw new Error("Ville non trouvée");
+        return res.json();
+      })
+      .then(data => {
+        resultatDiv.innerHTML = `
+          <h2>${data.name}</h2>
+          <p>🌡️ Température : ${data.main.temp} °C</p>
+          <p>☁️ Ciel : ${data.weather[0].description}</p>
+          <img src="https://openweathermap.org/img/wn/${data.weather[0].icon}.png" alt="icone météo">
+        `;
+        messageP.textContent = "";
+      })
+      .catch(err => {
+        console.error(err);
+        messageP.textContent = " Ville non trouvée ou erreur de connexion.";
+        resultatDiv.innerHTML = "";
+      });
+  });
+</script>
+
+</body>
+</html>
