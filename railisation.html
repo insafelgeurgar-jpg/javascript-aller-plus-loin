@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Boutique Beauté</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+      background-image: url('pexels-celine-3776818-14448338.jpg')
+
+    }
+    h1 {
+      color: #f30061;
+    }
+
+    /* عناصر التحكم */
+    .controls {
+      margin-bottom: 20px;
+    }
+
+    input, select, button {
+      padding: 8px 10px;
+      margin: 5px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background-color: #e91e63;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #ad1457;
+    }
+
+    /* كروت المنتجات */
+    #produits {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 15px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      width: 220px;
+      padding: 10px;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .card h3 {
+      margin: 10px 0 5px;
+      color: #ad1457;
+    }
+
+    .card p {
+      margin: 5px 0;
+      color: #444;
+    }
+
+    .promo {
+      color: #e91e63;
+      font-weight: bold;
+    }
+    </style>
+    <h1>💋 Boutique Beauté</h1>
+
+<div class="controls">
+  <input id="search" placeholder="Rechercher un produit..." />
+  <select id="categorie">
+    <option value="">Toutes catégories</option>
+    <option value="Maquillage">Maquillage</option>
+    <option value="Parfum">Parfum</option>
+    <option value="Soin">Soin</option>
+  </select>
+  <select id="sort">
+    <option value="">Trier par</option>
+    <option value="price-asc">Prix ↑</option>
+    <option value="price-desc">Prix ↓</option>
+  </select>
+  <button id="reset">Réinitialiser</button>
+</div>
+
+<div id="produits"></div>
+
+<script>
+  let produits = [
+    { nom: "Rouge à lèvres", prix: 120, categorie: "Maquillage", image:'image1.jpg' },
+    { nom: "Fond de teint", prix: 180, categorie: "Maquillage", image: "image2.jpg" },
+    { nom: "Mascara Volume", prix: 95, categorie: "Maquillage", image:'image3.jpg' },
+    { nom: "Parfum Dior Bloom", prix: 450, categorie: "Parfum", image: "image4.jpg"},
+    { nom: "Crème hydratante", prix: 160, categorie: "Soin", image: 'image5.jpg' },
+    { nom: "Palette d’ombres", prix: 220, categorie: "Maquillage", image: "image6.jpg" },
+    { nom: "Parfum Chanel N°5", prix: 550, categorie: "Parfum", image: "image7.jpg"}
+  ]; 
+
+  function afficherProduits(listeProduits) {
+    let zone = document.getElementById("produits");
+    zone.innerHTML = "";
+
+    if (listeProduits.length === 0) {
+      zone.innerHTML = "<p>Aucun produit trouvé.</p>";
+      return;
+    }
+
+    listeProduits.forEach(p => {
+      let div = document.createElement("div");
+      div.className = "card";
+      div.innerHTML = `
+        <img src="${p.image}" alt="${p.nom}">
+        <h3>${p.nom}</h3>
+        <p>Catégorie : ${p.categorie}</p>
+        <p>Prix : ${p.prix} DH</p>
+      `;
+      zone.appendChild(div);
+    });
+  }
+
+  function filtrerProduits() {
+    let search = document.getElementById("search").value.toLowerCase();
+    let cat = document.getElementById("categorie").value;
+    let sort = document.getElementById("sort").value;
+
+    let resultat = produits.filter(p => {
+      if (cat && p.categorie !== cat) return false;
+      if (!p.nom.toLowerCase().includes(search)) return false;
+      return true;
+    });
+
+    if (sort === "price-asc") resultat.sort((a,b)=>a.prix-b.prix);
+    if (sort === "price-desc") resultat.sort((a,b)=>b.prix-a.prix);
+
+    afficherProduits(resultat);
+  }
+
+  document.getElementById("search").addEventListener("input", filtrerProduits);
+  document.getElementById("categorie").addEventListener("change", filtrerProduits);
+  document.getElementById("sort").addEventListener("change", filtrerProduits);
+
+  document.getElementById("reset").addEventListener("click", () => {
+    document.getElementById("search").value = "";
+    document.getElementById("categorie").value = "";
+    document.getElementById("sort").value = "";
+    afficherProduits(produits);
+  });
+
+  afficherProduits(produits);
+
+
+
+
+
+
+  </script>
+</body>
+</html>
+
